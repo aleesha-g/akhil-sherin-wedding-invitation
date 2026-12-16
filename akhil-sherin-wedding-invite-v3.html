@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhil George &amp; Sherin Joby — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-cream: #fbf8f1;
+    --card-ivory: #fffdf9;
+    --gold: #b69148;
+    --gold-light: #e5d2a4;
+    --sage: #6f8272;
+    --ink: #2c2823;
+    --muted: #6e665c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 14px 48px;
+    overflow-x: hidden;
+  }
+  .invite-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: var(--card-ivory);
+    border: 1px solid var(--gold-light);
+    border-radius: 18px;
+    padding: 36px 26px 34px;
+    box-shadow: 0 18px 45px rgba(44, 40, 35, 0.08);
+    text-align: center;
+    z-index: 1;
+  }
+  .inner-border {
+    border: 1px solid rgba(182, 145, 72, 0.45);
+    border-radius: 12px;
+    padding: 28px 18px 24px;
+  }
+  .audio-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 30;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: rgba(255, 253, 249, 0.94);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    font-size: 16px;
+  }
+  .verse {
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .verse-ref {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .divider {
+    width: 90px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 18px;
+  }
+  .parents {
+    font-size: 17px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  .place-sub {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .invite-line {
+    font-size: 15.5px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .couple-name {
+    font-family: 'Alex Brush', cursive;
+    font-size: 46px;
+    line-height: 1.1;
+    color: #9b742c;
+    text-transform: capitalize;
+    font-weight: 400;
+  }
+  .amp {
+    font-style: italic;
+    font-size: 17px;
+    color: var(--sage);
+    margin: 4px 0;
+  }
+  .bride-parents {
+    margin-top: 12px;
+    font-size: 15.5px;
+    line-height: 1.4;
+  }
+  .held-on {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 20px 0 14px;
+  }
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .detail-box {
+    background: #faf6ed;
+    border: 1px solid rgba(182, 145, 72, 0.25);
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .detail-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .detail-main {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .detail-sub {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 18px 0 22px;
+  }
+  .cd-item {
+    background: #fff;
+    border: 1px solid rgba(182, 145, 72, 0.3);
+    border-radius: 10px;
+    padding: 10px 4px;
+  }
+  .cd-num {
+    font-size: 22px;
+    font-weight: 600;
+    color: #9b742c;
+  }
+  .cd-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11.5px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(182, 145, 72, 0.25);
+    touch-action: manipulation;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: #9b742c;
+    color: #fff;
+    border-color: #9b742c;
+  }
+  .btn-secondary {
+    background: #fff;
+    color: #9b742c;
+  }
+  .footer-note {
+    border-top: 1px solid rgba(182, 145, 72, 0.3);
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--muted);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .footer-note a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .envelope-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, #f7f1e3 0%, #ede3ce 100%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.5s ease, -webkit-transform 0.5s ease, transform 0.5s ease;
+  }
+  .envelope-overlay.opened {
+    opacity: 0;
+    -webkit-transform: translate3d(0, -100%, 0);
+    transform: translate3d(0, -100%, 0);
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .env-names {
+    font-family: 'Alex Brush', cursive;
+    font-size: 48px;
+    color: #8f6923;
+    text-transform: capitalize;
+    line-height: 1.15;
+    margin: 10px 0 6px;
+  }
+  .env-amp {
+    font-style: italic;
+    font-size: 18px;
+    color: var(--sage);
+    margin: 2px 0;
+  }
+  .wax-btn {
+    margin-top: 26px;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 2px solid #d8b772;
+    background: radial-gradient(circle at 30% 30%, #b48435, #7d5719);
+    color: #fff7e2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 12px 24px rgba(125, 87, 25, 0.32);
+    -webkit-tap-highlight-color: rgba(255, 247, 226, 0.35);
+    touch-action: manipulation;
+    user-select: none;
+    position: relative;
+    z-index: 52;
+  }
+  .tap-hint {
+    margin-top: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .custom-audio-wrap {
+    margin-top: 14px;
+    text-align: center;
+  }
+  .audio-link-trigger {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    opacity: 0.65;
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope-overlay" id="envelopeOverlay">
+  <div style="font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#8a7d6d;">Wedding Invitation</div>
+  <div class="env-names">Akhil George</div>
+  <div class="env-amp">with</div>
+  <div class="env-names">Sherin Joby</div>
+  <div style="margin-top:8px;font-size:16px;color:#5f574d;">Monday, 18th January 2027</div>
+  <button class="wax-btn" id="openInviteBtn" type="button" aria-label="Open Invitation">A&amp;S</button>
+  <div class="tap-hint" id="tapHintLabel">Tap seal to open</div>
+</div>
+
+<button class="audio-btn" id="audioToggleBtn" type="button" aria-label="Toggle Music" title="Toggle Music">&#9835;</button>
+
+<main class="invite-card" id="inviteCard">
+  <div class="inner-border">
+    <p class="verse">&ldquo;Love bears all things, believes all things, hopes all things, endures all things.&rdquo;</p>
+    <div class="verse-ref">(1 Corinthians 13:7)</div>
+    <div class="divider"></div>
+
+    <div class="parents">Mr. George K. S. &amp; Mrs. Jain George</div>
+    <div class="place-sub">Kollattuthara House, Bolgatty</div>
+
+    <p class="invite-line">cordially invite your esteemed presence with family<br>on the auspicious occasion of the wedding ceremony<br>of their son</p>
+
+    <div class="couple-name">Akhil George</div>
+    <div class="amp">with</div>
+    <div class="couple-name">Sherin Joby</div>
+
+    <div class="bride-parents">
+      D/o. Mr. Joby Scaria &amp; Mrs. Lillykutty Joby<br>
+      <span class="place-sub" style="display:inline-block;margin:2px 0 0;">Eroorickal House, Kochera</span>
+    </div>
+
+    <div class="held-on">Which Will Be Held On</div>
+
+    <div class="details-grid">
+      <div class="detail-box">
+        <div class="detail-title">Date</div>
+        <div class="detail-main">Monday, 18th January 2027</div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-title">Wedding Ceremony &bull; 11:00 a.m.</div>
+        <div class="detail-main">St. Sebastian&rsquo;s Church</div>
+        <div class="detail-sub">Bolgatty</div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-title">Reception &bull; 12:30 p.m.</div>
+        <div class="detail-main">Carmel Hall</div>
+        <div class="detail-sub">Holy Family Monastery Church, Cemetery Junction, Chittoor Road</div>
+      </div>
+    </div>
+
+    <div class="countdown" aria-label="Countdown to Wedding">
+      <div class="cd-item"><div class="cd-num" id="cdDays">--</div><div class="cd-label">Days</div></div>
+      <div class="cd-item"><div class="cd-num" id="cdHours">--</div><div class="cd-label">Hours</div></div>
+      <div class="cd-item"><div class="cd-num" id="cdMins">--</div><div class="cd-label">Mins</div></div>
+      <div class="cd-item"><div class="cd-num" id="cdSecs">--</div><div class="cd-label">Secs</div></div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=St.+Sebastian%27s+Church+Bolgatty+Kochi" target="_blank" rel="noopener noreferrer">Church Location</a>
+      <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Holy+Family+Monastery+Church+Cemetery+Junction+Chittoor+Road+Kochi" target="_blank" rel="noopener noreferrer">Reception Hall Location</a>
+    </div>
+
+    <div class="footer-note">
+      <span>Ph: <a href="tel:9846124014">9846124014</a></span>
+      <span>Sharing happiness: Aleesha</span>
+    </div>
+
+    <div class="custom-audio-wrap">
+      <input type="file" id="customAudioInput" accept="audio/*" style="display:none;">
+      <button type="button" class="audio-link-trigger" id="customAudioBtn" title="Load audio file">&#9834;</button>
+      <audio id="bg-audio-file" loop></audio>
+    </div>
+  </div>
+</main>
+
+<script>
+(function() {
+  const overlay = document.getElementById('envelopeOverlay');
+  const openBtn = document.getElementById('openInviteBtn');
+  const tapHint = document.getElementById('tapHintLabel');
+  const toggleBtn = document.getElementById('audioToggleBtn');
+  const fileInput = document.getElementById('customAudioInput');
+  const customAudioBtn = document.getElementById('customAudioBtn');
+  const audioEl = document.getElementById('bg-audio-file');
+
+  let loopAudioEl = null;
+  let renderedUrl = null;
+  let isPlaying = false;
+  let useCustomFile = false;
+  let hasOpened = false;
+
+  function buildRomanticScoreUrl() {
+    if (renderedUrl) return renderedUrl;
+
+    const sampleRate = 22050;
+    const durationSec = 32.0;
+    const totalSamples = sampleRate * durationSec;
+    const buffer = new Float32Array(totalSamples);
+
+    const N = {
+      F2: 87.31, E2: 82.41, G2: 98.00, A2: 110.00, Bb2: 116.54, C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+    };
+
+    const chords = [
+      { t: 0.0,  dur: 2.0, bass: N.F2,  pad: [N.F3, N.A3, N.C4, N.F4],  arp: [N.F3, N.C4, N.A4, N.C4] },
+      { t: 2.0,  dur: 2.0, bass: N.E2,  pad: [N.G3, N.C4, N.E4, N.G4],  arp: [N.G3, N.C4, N.G4, N.E4] },
+      { t: 4.0,  dur: 2.0, bass: N.D3,  pad: [N.D3, N.A3, N.C4, N.F4],  arp: [N.D3, N.A3, N.F4, N.C4] },
+      { t: 6.0,  dur: 2.0, bass: N.Bb2, pad: [N.Bb3, N.D4, N.F4, N.A4], arp: [N.Bb2, N.F3, N.D4, N.A4] },
+      { t: 8.0,  dur: 2.0, bass: N.A2,  pad: [N.F3, N.A3, N.C4, N.F4],  arp: [N.A2, N.F3, N.C4, N.A4] },
+      { t: 10.0, dur: 2.0, bass: N.G2,  pad: [N.G3, N.Bb3, N.D4, N.F4], arp: [N.G2, N.D3, N.Bb3, N.F4] },
+      { t: 12.0, dur: 2.0, bass: N.C3,  pad: [N.G3, N.C4, N.F4, N.G4],  arp: [N.C3, N.G3, N.C4, N.F4] },
+      { t: 14.0, dur: 2.0, bass: N.C3,  pad: [N.G3, N.C4, N.E4, N.G4],  arp: [N.C3, N.G3, N.E4, N.G4] },
+
+      { t: 16.0, dur: 2.0, bass: N.Bb2, pad: [N.F3, N.Bb3, N.D4, N.A4], arp: [N.Bb2, N.F3, N.D4, N.A4] },
+      { t: 18.0, dur: 2.0, bass: N.Bb2, pad: [N.G3, N.C4, N.E4, N.G4],  arp: [N.Bb2, N.G3, N.E4, N.G4] },
+      { t: 20.0, dur: 2.0, bass: N.A2,  pad: [N.E3, N.A3, N.C4, N.G4],  arp: [N.A2, N.E3, N.C4, N.G4] },
+      { t: 22.0, dur: 2.0, bass: N.D3,  pad: [N.D3, N.A3, N.C4, N.F4],  arp: [N.D3, N.A3, N.F4, N.A4] },
+      { t: 24.0, dur: 2.0, bass: N.G2,  pad: [N.G3, N.Bb3, N.D4, N.F4], arp: [N.G2, N.D3, N.Bb3, N.F4] },
+      { t: 26.0, dur: 2.0, bass: N.C3,  pad: [N.G3, N.Bb3, N.E4, N.G4], arp: [N.C3, N.G3, N.Bb3, N.E4] },
+      { t: 28.0, dur: 2.0, bass: N.F2,  pad: [N.F3, N.A3, N.C4, N.G4],  arp: [N.F2, N.C3, N.A3, N.G4] },
+      { t: 30.0, dur: 2.0, bass: N.F2,  pad: [N.F3, N.A3, N.C4, N.F4],  arp: [N.F2, N.C3, N.A3, N.F4] }
+    ];
+
+    const melody = [
+      { t: 0.25, dur: 0.75, f: N.A4, v: 0.22 },
+      { t: 1.00, dur: 0.50, f: N.Bb4, v: 0.19 },
+      { t: 1.50, dur: 1.25, f: N.C5, v: 0.25 },
+      { t: 2.75, dur: 0.75, f: N.G4, v: 0.20 },
+      { t: 3.50, dur: 0.50, f: N.A4, v: 0.19 },
+      { t: 4.00, dur: 1.50, f: N.F4, v: 0.24 },
+      { t: 5.50, dur: 0.50, f: N.G4, v: 0.18 },
+      { t: 6.00, dur: 1.25, f: N.A4, v: 0.23 },
+      { t: 7.25, dur: 0.75, f: N.D5, v: 0.24 },
+      { t: 8.00, dur: 1.50, f: N.C5, v: 0.25 },
+      { t: 9.50, dur: 0.50, f: N.A4, v: 0.19 },
+      { t: 10.00, dur: 1.25, f: N.Bb4, v: 0.23 },
+      { t: 11.25, dur: 0.75, f: N.A4, v: 0.20 },
+      { t: 12.00, dur: 1.50, f: N.G4, v: 0.23 },
+      { t: 13.50, dur: 0.50, f: N.A4, v: 0.19 },
+      { t: 14.00, dur: 1.75, f: N.G4, v: 0.21 },
+
+      { t: 16.00, dur: 1.00, f: N.D5, v: 0.25 },
+      { t: 17.00, dur: 0.50, f: N.E5, v: 0.22 },
+      { t: 17.50, dur: 0.50, f: N.F5, v: 0.24 },
+      { t: 18.00, dur: 1.50, f: N.E5, v: 0.26 },
+      { t: 19.50, dur: 0.50, f: N.C5, v: 0.20 },
+      { t: 20.00, dur: 1.25, f: N.E5, v: 0.24 },
+      { t: 21.25, dur: 0.75, f: N.D5, v: 0.21 },
+      { t: 22.00, dur: 1.50, f: N.C5, v: 0.25 },
+      { t: 23.50, dur: 0.50, f: N.A4, v: 0.19 },
+      { t: 24.00, dur: 1.00, f: N.Bb4, v: 0.23 },
+      { t: 25.00, dur: 0.50, f: N.C5, v: 0.21 },
+      { t: 25.50, dur: 0.50, f: N.D5, v: 0.22 },
+      { t: 26.00, dur: 1.50, f: N.C5, v: 0.24 },
+      { t: 27.50, dur: 0.50, f: N.G4, v: 0.19 },
+      { t: 28.00, dur: 1.75, f: N.A4, v: 0.24 },
+      { t: 30.00, dur: 1.85, f: N.F4, v: 0.22 }
+    ];
+
+    function addPianoNote(startSec, durSec, freq, amp) {
+      const startIdx = Math.floor(startSec * sampleRate);
+      const len = Math.floor((durSec + 1.4) * sampleRate);
+      const twoPi = Math.PI * 2;
+      for (let i = 0; i < len; i++) {
+        const idx = (startIdx + i) % totalSamples;
+        const t = i / sampleRate;
+        const attack = Math.min(1, t / 0.018);
+        const decay = Math.exp(-t * 1.65);
+        const env = attack * decay * amp;
+        const s =
+          Math.sin(twoPi * freq * t) * 0.72 +
+          Math.sin(twoPi * freq * 2 * t) * 0.21 * Math.exp(-t * 2.8) +
+          Math.sin(twoPi * freq * 3 * t) * 0.07 * Math.exp(-t * 4.5);
+        buffer[idx] += s * env;
+      }
+    }
+
+    function addStringPad(startSec, durSec, freqs, amp) {
+      const startIdx = Math.floor(startSec * sampleRate);
+      const len = Math.floor((durSec + 0.9) * sampleRate);
+      const twoPi = Math.PI * 2;
+      for (let i = 0; i < len; i++) {
+        const idx = (startIdx + i) % totalSamples;
+        const t = i / sampleRate;
+        const fadeIn = Math.min(1, t / 0.55);
+        const fadeOut = t > durSec ? Math.max(0, 1 - (t - durSec) / 0.9) : 1;
+        const env = fadeIn * fadeOut * amp;
+        let sum = 0;
+        for (let k = 0; k < freqs.length; k++) {
+          const f = freqs[k];
+          sum += Math.sin(twoPi * (f * 0.9985) * t + k) * 0.5;
+          sum += Math.sin(twoPi * (f * 1.0015) * t + k * 1.7) * 0.5;
+        }
+        buffer[idx] += (sum / freqs.length) * env;
+      }
+    }
+
+    for (let c = 0; c < chords.length; c++) {
+      const ch = chords[c];
+      addStringPad(ch.t, ch.dur, ch.pad, 0.14);
+      addPianoNote(ch.t, ch.dur, ch.bass, 0.16);
+      for (let a = 0; a < ch.arp.length; a++) {
+        addPianoNote(ch.t + a * 0.5, 0.95, ch.arp[a], 0.095);
+      }
+    }
+
+    for (let m = 0; m < melody.length; m++) {
+      const note = melody[m];
+      addPianoNote(note.t, note.dur, note.f, note.v);
+    }
+
+    const delay1 = Math.floor(0.28 * sampleRate);
+    const delay2 = Math.floor(0.43 * sampleRate);
+    const wet = new Float32Array(totalSamples);
+    for (let i = 0; i < totalSamples; i++) {
+      const d1 = buffer[(i - delay1 + totalSamples) % totalSamples] * 0.24;
+      const d2 = buffer[(i - delay2 + totalSamples) % totalSamples] * 0.16;
+      wet[i] = buffer[i] + d1 + d2;
+    }
+
+    const wavBytes = 44 + totalSamples * 2;
+    const wavBuffer = new ArrayBuffer(wavBytes);
+    const view = new DataView(wavBuffer);
+
+    function writeStr(offset, str) {
+      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+    }
+
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + totalSamples * 2, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, totalSamples * 2, true);
+
+    let offset = 44;
+    for (let i = 0; i < totalSamples; i++) {
+      const sample = Math.tanh(wet[i] * 1.15) * 0.88;
+      const int16 = sample < 0 ? sample * 0x8000 : sample * 0x7FFF;
+      view.setInt16(offset, int16, true);
+      offset += 2;
+    }
+
+    const blob = new Blob([wavBuffer], { type: 'audio/wav' });
+    renderedUrl = URL.createObjectURL(blob);
+    return renderedUrl;
+  }
+
+  function ensurePlayer() {
+    if (!loopAudioEl) {
+      loopAudioEl = new Audio();
+      loopAudioEl.src = buildRomanticScoreUrl();
+      loopAudioEl.loop = true;
+      loopAudioEl.preload = 'auto';
+      loopAudioEl.volume = 0.85;
+    }
+    return loopAudioEl;
+  }
+
+  function startMusic() {
+    try {
+      if (useCustomFile && audioEl.src) {
+        audioEl.play().then(function() {
+          isPlaying = true;
+          toggleBtn.innerHTML = '&#10074;&#10074;';
+        }).catch(function() {});
+        return;
+      }
+      const player = ensurePlayer();
+      player.play().then(function() {
+        isPlaying = true;
+        toggleBtn.innerHTML = '&#10074;&#10074;';
+      }).catch(function() {});
+    } catch (e) {}
+  }
+
+function pauseMusic() {
+    isPlaying = false;
+    if (loopAudioEl && !loopAudioEl.paused) loopAudioEl.pause();
+    if (!audioEl.paused) audioEl.pause();
+    toggleBtn.innerHTML = '&#9835;';
+  }
+
+  function revealInvitationCard() {
+    if (hasOpened) return;
+    hasOpened = true;
+    if (overlay) {
+      overlay.classList.add('opened');
+      overlay.style.opacity = '0';
+      overlay.style.transform = 'translate3d(0, -100%, 0)';
+      overlay.style.pointerEvents = 'none';
+      setTimeout(function() {
+        overlay.style.display = 'none';
+      }, 520);
+    }
+    startMusic();
+  }
+
+  setTimeout(function() {
+    try { ensurePlayer(); } catch (e) {}
+  }, 200);
+
+  if (openBtn) {
+    openBtn.addEventListener('click', revealInvitationCard);
+    openBtn.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      revealInvitationCard();
+    }, { passive: false });
+  }
+  if (tapHint) {
+    tapHint.addEventListener('click', revealInvitationCard);
+  }
+
+  toggleBtn.addEventListener('click', function() {
+    if (isPlaying) pauseMusic();
+    else startMusic();
+  });
+
+  customAudioBtn.addEventListener('click', function() {
+    fileInput.click();
+  });
+
+  fileInput.addEventListener('change', function(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (loopAudioEl && !loopAudioEl.paused) loopAudioEl.pause();
+    useCustomFile = true;
+    audioEl.src = URL.createObjectURL(file);
+    audioEl.play().then(function() {
+      isPlaying = true;
+      toggleBtn.innerHTML = '&#10074;&#10074;';
+    }).catch(function() {});
+  });
+
+  const targetDate = new Date('2027-01-18T11:00:00+05:30').getTime();
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = Math.max(0, targetDate - now);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+    document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+})();
+</script>
+</body>
+</html>
